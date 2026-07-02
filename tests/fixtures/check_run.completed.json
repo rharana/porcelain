@@ -1,0 +1,15 @@
+{
+  "action": "completed",
+  "check_run": {
+    "name": "ci / test",
+    "head_sha": "abc1234def",
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-06-30T12:05:00Z",
+    "completed_at": "2026-06-30T12:10:00Z",
+    "html_url": "https://github.com/acme/api/runs/1",
+    "pull_requests": [{ "number": 7 }]
+  },
+  "repository": { "full_name": "acme/api" },
+  "sender": { "login": "ci-bot" }
+}

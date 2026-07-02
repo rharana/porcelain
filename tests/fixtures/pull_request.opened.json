@@ -1,0 +1,34 @@
+{
+  "action": "opened",
+  "number": 7,
+  "pull_request": {
+    "number": 7,
+    "title": "Fix Safari login regression",
+    "body": "This closes #42 and improves validation.",
+    "state": "open",
+    "draft": false,
+    "merged": false,
+    "merged_at": null,
+    "user": { "login": "alice", "avatar_url": "https://avatars.githubusercontent.com/u/1", "html_url": "https://github.com/alice" },
+    "assignees": [{ "login": "alice" }],
+    "requested_reviewers": [{ "login": "bob", "avatar_url": "https://avatars.githubusercontent.com/u/2", "html_url": "https://github.com/bob" }],
+    "labels": [{ "name": "bug" }],
+    "changed_files": 3,
+    "additions": 120,
+    "deletions": 30,
+    "base": { "ref": "main" },
+    "head": { "ref": "fix/safari-login", "sha": "abc1234def" },
+    "html_url": "https://github.com/acme/api/pull/7",
+    "created_at": "2026-06-30T10:00:00Z",
+    "updated_at": "2026-06-30T10:00:00Z",
+    "closed_at": null
+  },
+  "repository": {
+    "full_name": "acme/api",
+    "default_branch": "main",
+    "private": true,
+    "pushed_at": "2026-06-30T10:00:00Z",
+    "html_url": "https://github.com/acme/api"
+  },
+  "sender": { "login": "alice" }
+}
