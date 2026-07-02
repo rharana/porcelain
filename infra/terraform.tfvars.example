@@ -1,0 +1,43 @@
+# Copy to terraform.tfvars and adjust. Defaults are the cheapest sane values;
+# everything here is optional except the secrets you choose to manage.
+
+region      = "eu-west-1"
+name_prefix = "porcelain"
+
+tags = {
+  project    = "porcelain"
+  managed-by = "terraform"
+}
+
+# DynamoDB: PROVISIONED 5/5 (+5/5 GSI) sits inside the permanently free
+# 25 RCU/WCU. Switch to PAY_PER_REQUEST only if you accept per-request cost.
+dynamodb_billing_mode = "PROVISIONED"
+dynamodb_table_rcu    = 5
+dynamodb_table_wcu    = 5
+dynamodb_gsi_rcu      = 5
+dynamodb_gsi_wcu      = 5
+
+lambda_memory_mb         = 256
+lambda_timeout_webhook_s = 120
+lambda_timeout_mcp_s     = 30
+log_retention_days       = 14
+
+# Images: the only knowingly non-free resource (cents/month). Set to false
+# for a strictly zero-cost stack; the runtime then skips mirroring.
+enable_image_bucket   = true
+image_expiration_days = 0
+
+# Secrets: never commit terraform.tfvars. Prefer TF_VAR_ environment
+# variables or -var-file kept outside version control.
+create_webhook_secret_param = true
+# webhook_secret            = "..."   # or: export TF_VAR_webhook_secret=...
+
+create_github_token_param = true
+# github_token              = "ghp_..."
+
+# Full runtime configuration (see config.example.json at the repo root).
+# Point secret refs at the parameters created above, for example:
+#   "webhook": { "secretRef": "ssm:/porcelain/webhook-secret" },
+#   "github":  { "auth": { "kind": "pat", "tokenRef": "ssm:/porcelain/github-token" } }
+create_config_param = true
+# config_json         = file("config.aws.json")
