@@ -9,6 +9,9 @@ npm-debug.log*
 .env.local
 config.local.json
 
+# Local agent notes: never committed, never pushed
+CLAUDE.md
+
 # Local data (sqlite store, mirrored images)
 data/
 

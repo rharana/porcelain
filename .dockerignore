@@ -1,0 +1,10 @@
+node_modules
+dist
+data
+infra
+docs
+tests
+.git
+.github
+.env
+*.md

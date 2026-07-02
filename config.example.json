@@ -1,0 +1,23 @@
+{
+  "webhook": { "secretRef": "env:WEBHOOK_SECRET" },
+  "github": {
+    "auth": { "kind": "pat", "tokenRef": "env:GITHUB_TOKEN" }
+  },
+  "images": { "enabled": true },
+  "events": { "ttlDays": 30 },
+  "projects": [
+    {
+      "id": "acme",
+      "name": "Acme Platform",
+      "repos": ["acme/api", "acme/web"],
+      "projectsV2": [{ "owner": "acme", "number": 5 }]
+    }
+  ],
+  "apiKeys": [
+    {
+      "id": "agent-main",
+      "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "projects": ["*"]
+    }
+  ]
+}

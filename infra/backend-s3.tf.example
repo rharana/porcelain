@@ -1,0 +1,12 @@
+# Optional remote state. Copy to backend-s3.tf, create the bucket and lock
+# table once (both fit the free allocations), then `terraform init -migrate-state`.
+#
+# terraform {
+#   backend "s3" {
+#     bucket         = "your-terraform-state-bucket"
+#     key            = "porcelain/terraform.tfstate"
+#     region         = "eu-west-1"
+#     dynamodb_table = "terraform-locks"   # PK: LockID (S), provisioned 1/1
+#     encrypt        = true
+#   }
+# }

@@ -1,0 +1,16 @@
+services:
+  porcelain:
+    build: .
+    ports:
+      - "8737:8737"
+    env_file:
+      - .env
+    environment:
+      PORCELAIN_CONFIG_PATH: /app/config.json
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - porcelain-data:/data
+    restart: unless-stopped
+
+volumes:
+  porcelain-data:
